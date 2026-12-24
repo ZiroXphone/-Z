@@ -12,13 +12,13 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: '21'
       - name: Pack HTML to Android
         run: |
           mkdir web && mv index.html web/
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "ZiroXphone" "com.sova.ziroxphone" --web-dir=web
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npx cap init "Z" "com.sova.zcalc" --web-dir=web
           npx cap add android
           cd android && chmod +x gradlew && ./gradlew assembleDebug
       - name: Upload APK
